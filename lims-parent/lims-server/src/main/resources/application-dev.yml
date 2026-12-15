@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:lims;MODE=MySQL;DB_CLOSE_DELAY=-1;IGNORECASE=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/migration/V1__init_schema.sql
+      data-locations: classpath:db/migration/V2__seed_data.sql
+      continue-on-error: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+mybatis-plus:
+  global-config:
+    db-config:
+      id-type: auto
