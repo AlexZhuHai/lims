@@ -1,0 +1,1 @@
+import{Z as n}from"./index-CfY3jg8I.js";function r(){return n.get("/sys/menu/tree")}function s(e){return n.post("/sys/menu",e)}function o(e,t){return n.put(`/sys/menu/${e}`,t)}function a(e){return n.delete(`/sys/menu/${e}`)}export{s as c,a as d,r as g,o as u};
