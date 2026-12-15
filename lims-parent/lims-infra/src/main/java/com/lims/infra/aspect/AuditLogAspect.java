@@ -39,7 +39,14 @@ public class AuditLogAspect {
             // Get operator from security context
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth != null && auth.isAuthenticated() && !"anonymousUser".equals(auth.getPrincipal())) {
-                entity.setOperatorName(auth.getName());
+                Object principal = auth.getPrincipal();
+                String operatorName;
+                if (principal instanceof com.lims.domain.entity.User) {
+                    operatorName = ((com.lims.domain.entity.User) principal).getUsername();
+                } else {
+                    operatorName = auth.getName();
+                }
+                entity.setOperatorName(operatorName);
             }
 
             // Get request info
